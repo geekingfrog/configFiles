@@ -218,6 +218,10 @@ if which zoxide > /dev/null 2>&1; then
   eval "$(zoxide init zsh)"
 fi
 
+if which jj > /dev/null 2>&1; then
+  source <(COMPLETE=zsh jj)
+fi
+
 # Taken from https://esham.io/2025/05/shell-history
 function smite() {
     setopt LOCAL_OPTIONS ERR_RETURN PIPE_FAIL
