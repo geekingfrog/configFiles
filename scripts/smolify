@@ -14,6 +14,7 @@
    "magick"
    in-fn
    "-sampling-factor" "4:2:0"
+   "-auto-orient"
    "-strip"
    "-quality" "90"
    "-interlace" "Plane"
