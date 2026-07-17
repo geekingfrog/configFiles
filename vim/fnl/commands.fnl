@@ -4,3 +4,5 @@
                              {:pattern :.nvim.fnl
                               :callback (λ []
                                           (vim.cmd ":FnlCompileBuffer"))})
+
+(vim.filetype.add {:filename {:Caddyfile "caddy"}})

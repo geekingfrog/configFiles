@@ -25,11 +25,15 @@
                                                                                "-"]}
                                                      :stylua {:prepend_args [:--indent-type
                                                                              :Spaces]}
+                                                     :caddy {:command "caddy"
+                                                             :args ["fmt" "-"]
+                                                             :stdin true}
                                                      :prettier-vue prettier-vue}
                                         :formatters_by_ft {:fennel ["fnlfmt"]
                                                            :sql [:sql_formatter]
                                                            :vue [:prettier-vue]
                                                            :lua [:stylua]
+                                                           :caddy [:caddy]
                                                            :python [:ruff-sort-import
                                                                     :ruff_format
                                                                     :ruff]
