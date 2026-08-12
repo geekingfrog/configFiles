@@ -184,7 +184,6 @@ Host github.com
     "jq"
     "openjdk-doc"
     "openjdk-src"
-    {:aur "mise-bin"}
     "mold"
     "neovim"
     "nmap"
