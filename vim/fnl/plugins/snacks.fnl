@@ -41,6 +41,9 @@
                    {1 "<leader>s\""
                     2 (λ [] (_G.Snacks.picker.registers))
                     :desc "Registers"}
+                   {1 "<leader>s/"
+                    2 (λ [] (_G.Snacks.picker.search_history))
+                    :desc "search history"}
                    {1 "<leader>go"
                     2 (λ [] (_G.Snacks.picker.git_status))
                     :desc "Git status"}]}]}
