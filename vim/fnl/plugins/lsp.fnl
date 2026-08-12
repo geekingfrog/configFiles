@@ -21,7 +21,7 @@
     (remap :n :<leader>vd vim.diagnostic.open_float "view doc in float")
     (remap :i :<C-h> vim.lsp.buf.signature_help "sig help")
     (remap :n "grr" (λ [] (_G.Snacks.picker.lsp_references)) "References")
-    (set vim.opt_local.foldexpr "nvim_treesitter#foldexpr()")
+    ;; (set vim.opt_local.foldexpr "nvim_treesitter#foldexpr()")
     ;; formatting is handled by a different plugin
     (wk.add [{1 :<leader>l :group :LSP}
              {1 :<leader>la 2 vim.lsp.buf.code_action :desc "code actions"}
