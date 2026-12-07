@@ -1,9 +1,7 @@
-{:plugins [{1 :nvim-treesitter/nvim-treesitter
-            ;; :dependencies ["nvim-treesitter/treesitter-parser-registry"]
-            :build ":TSUpdate"
-            :lazy false}]
+{:plugins [{1 :nvim-treesitter/nvim-treesitter :build ":TSUpdate" :lazy false}]
  :after (λ []
-          (let [tsconfig (require :nvim-treesitter)
+          (let [utils (require "utils")
+                tsconfig (require :nvim-treesitter)
                 langs [:c
                        :clojure
                        :css
@@ -90,9 +88,13 @@
                                                           lang))
                                    lang))]
               (each [_ lang (ipairs to-install)] (ts.install lang)))
-            (vim.api.nvim_create_autocmd "FileType"
-                                         {:pattern langs
-                                          :callback (λ []
-                                                      (pcall vim.treesitter.start)
-                                                      (set vim.bo.indentexpr
-                                                           "v:lua.require'nvim-treesitter'.indentexpr()"))})))}
+            (vim.api.nvim_create_autocmd ["BufReadPost" "BufNewFile"]
+                                         {:callback (λ [args]
+                                                      (when (utils.contains? langs
+                                                                             (. vim.bo
+                                                                                args.buf
+                                                                                :filetype))
+                                                        (pcall vim.treesitter.start)
+                                                        (tset (. vim.wo 0 0)
+                                                              :foldexpr
+                                                              "v:lua.vim.treesitter.foldexpr()")))})))}

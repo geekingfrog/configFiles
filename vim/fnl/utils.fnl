@@ -4,4 +4,8 @@
       type
       (= :string)))
 
-{:view fennel.view : string?}
+(fn contains? [arr value]
+  (accumulate [found false _ v (ipairs arr)]
+    (or found (= v value))))
+
+{:view fennel.view : string? : contains?}
